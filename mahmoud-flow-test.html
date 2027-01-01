@@ -472,7 +472,7 @@ var KEY = "ms_mahmoud_v2";
 var PROGRAM = window.__PROGRAM__, DAYS = window.__DAYS__, REST = window.__REST__, GAPTX = window.__GAP__;
 
 /* ---------------- state ---------------- */
-function blank(){ return {week:1, day:"push", sets:{}, chk:{}, wSet:{}, done:{}, rt:{}, t0:{}, t4:{}, t8:{}}; }
+function blank(){ return {week:null, day:null, sets:{}, chk:{}, wSet:{}, done:{}, rt:{}, t0:{}, t4:{}, t8:{}}; }
 function load(){
   try { var r = localStorage.getItem(KEY); if(r){ var p = JSON.parse(r) || {}; var b = blank(); for(var k in b){ if(p[k] == null) p[k] = b[k]; } return p; } } catch(e){}
   return blank();
@@ -638,6 +638,22 @@ function itemDone(){
   }
   return on;
 }
+function renderCrumbs(){
+  var c = document.getElementById("crumbs");
+  if(!c) return;
+  if(S.week == null){ c.innerHTML = '<span class="step">Step 1</span>Choose your week<span class="ar">اختار الأسبوع</span>'; return; }
+  if(S.day == null){
+    c.innerHTML = '<button type="button" class="back" data-go="weeks">\u2039 All weeks</button>'
+      + '<span class="step">Step 2</span>Week ' + S.week + '<span class="ar">اختار اليوم</span>';
+    return;
+  }
+  var dn = S.day;
+  for(var ci=0; ci<DAYS.length; ci++){ if(DAYS[ci].id === S.day) dn = DAYS[ci].en; }
+  c.innerHTML = '<button type="button" class="back" data-go="weeks">\u2039 All weeks</button>'
+    + '<button type="button" class="back" data-go="days">\u2039 Days</button>'
+    + 'Week ' + S.week + ' \u00b7 ' + dn;
+}
+
 function renderWeeks(){
   var h = "";
   for(var i=0;i<PROGRAM.length;i++){
@@ -645,6 +661,10 @@ function renderWeeks(){
     h += '<button class="wk'+(w.n === S.week ? " on" : "")+'" data-week="'+w.n+'">Week '+w.n+'<small>'+esc(w.title)+'</small></button>';
   }
   $("weeks").innerHTML = h;
+  var wEl = $("weeks");
+  if(wEl){ wEl.classList.toggle("chooser", S.week == null); wEl.hidden = (S.week != null); }
+  if($("weekPill")) $("weekPill").hidden = (S.week == null);
+  renderCrumbs();
 }
 function dayPct(dayId){
   var wk = weekObj(), d = null;
@@ -658,6 +678,8 @@ function dayPct(dayId){
   return total ? Math.round(on*100/total) : 0;
 }
 function renderTabs(){
+  if(S.week == null){ $("tabs").innerHTML = ""; $("tabs").hidden = true; renderCrumbs(); return; }
+  $("tabs").hidden = (S.day != null);
   var h = "";
   for(var i=0;i<DAYS.length;i++){
     var d = DAYS[i], p = dayPct(d.id);
@@ -681,6 +703,16 @@ function doseTag(ex){
   return ex.sets+" × "+ex.target+per;
 }
 function renderDay(){
+  var shEl = document.querySelector(".shead");
+  if(S.week == null || S.day == null){
+    var lEl = $("exList");
+    if(lEl){ lEl.innerHTML = ""; lEl.hidden = true; }
+    if(shEl) shEl.hidden = true;
+    renderCrumbs();
+    return;
+  }
+  if($("exList")) $("exList").hidden = false;
+  if(shEl) shEl.hidden = false;
   var d = sess(), list = exList(), info = DAYS[dayIndex()];
   $("dayTitle").innerHTML = esc(d.en)+'<span class="ar">'+esc(d.ar)+' · '+esc(d.focus)+'</span>';
   var sets = 0, rest = 0, work = 0;
@@ -779,7 +811,7 @@ function renderStats(){
 document.addEventListener("click", function(ev){
   var t = ev.target.closest ? ev.target.closest("[data-week],[data-day],[data-set],[data-chk],[data-plus],[data-skip],[data-pause]") : null;
   if(!t) return;
-  if(t.hasAttribute("data-week")){ S.week = parseInt(t.getAttribute("data-week"),10); save(); renderWeeks(); renderTabs(); renderDay(); renderStats(); return; }
+  if(t.hasAttribute("data-week")){ S.week = parseInt(t.getAttribute("data-week"),10); S.day = null; save(); renderWeeks(); renderTabs(); renderDay(); renderStats(); return; }
   if(t.hasAttribute("data-day")){ S.day = t.getAttribute("data-day"); save(); renderTabs(); renderDay(); return; }
   if(t.hasAttribute("data-plus")){
     var pk = t.getAttribute("data-plus"), pr = S.rt[pk];
@@ -836,6 +868,14 @@ document.addEventListener("click", function(ev){
     return;
   }
 });
+document.addEventListener("click", function(ev){
+  var b = ev.target && ev.target.closest ? ev.target.closest("[data-go]") : null;
+  if(!b) return;
+  var go = b.getAttribute("data-go");
+  if(go === "weeks"){ S.week = null; S.day = null; }
+  else if(go === "days"){ S.day = null; }
+  save(); renderWeeks(); renderTabs(); renderDay(); renderStats();
+}, true);
 document.addEventListener("input", function(ev){
   var el = ev.target;
   if(!el || !el.hasAttribute) return;
@@ -928,73 +968,5 @@ body .rp-panel .rp-cancel{color:#b9b1a4!important;border:1px solid #2a251d!impor
 .weeks.chooser .wk small{margin-top:6px}
 @media(min-width:640px){.weeks.chooser{grid-template-columns:repeat(3,1fr)}}
 </style>
-
-<script>
-/* Three steps, in order: the week, then the day, then that day's exercises.
-   The page never opens on a day that was not chosen. */
-(function(){
-  function $(id){ return document.getElementById(id); }
-  var rW = window.renderWeeks, rT = window.renderTabs, rD = window.renderDay;
-  function dayObj(){
-    for (var i=0;i<DAYS.length;i++) if (DAYS[i].id === S.day) return DAYS[i];
-    return null;
-  }
-  function crumbs(){
-    var c = $("crumbs"); if (!c) return;
-    if (S.week == null){ c.innerHTML = '<span class="step">Step 1</span>Choose your week<span class="ar">اختار الأسبوع</span>'; return; }
-    if (S.day == null){
-      c.innerHTML = '<button type="button" class="back" data-go="weeks">‹ All weeks</button>'
-        + '<span class="step">Step 2</span>Week ' + S.week + '<span class="ar">اختار اليوم</span>';
-      return;
-    }
-    var d = dayObj();
-    c.innerHTML = '<button type="button" class="back" data-go="weeks">‹ All weeks</button>'
-      + '<button type="button" class="back" data-go="days">‹ Days</button>'
-      + 'Week ' + S.week + ' · ' + (d ? d.en : S.day);
-  }
-  window.renderWeeks = function(){
-    if (rW) rW.apply(null, arguments);
-    var w = $("weeks"); if (!w) return;
-    w.classList.toggle("chooser", S.week == null);
-    w.hidden = (S.week != null);
-    if ($("weekPill")) $("weekPill").hidden = (S.week == null);
-    crumbs();
-  };
-  window.renderTabs = function(){
-    if (S.week == null){ var t = $("tabs"); if (t){ t.innerHTML = ""; t.hidden = true; } crumbs(); return; }
-    var el = $("tabs"); if (el) el.hidden = (S.day != null);
-    if (rT) rT.apply(null, arguments);
-    crumbs();
-  };
-  window.renderDay = function(){
-    var sh = document.querySelector(".shead");
-    if (S.week == null || S.day == null){
-      if ($("exList")){ $("exList").innerHTML = ""; $("exList").hidden = true; }
-      if (sh) sh.hidden = true;
-      crumbs();
-      return;
-    }
-    if ($("exList")) $("exList").hidden = false;
-    if (sh) sh.hidden = false;
-    if (rD) rD.apply(null, arguments);
-    crumbs();
-  };
-  /* A chosen week always starts at the days, never inside a day. */
-  document.addEventListener("click", function(e){
-    var t = e.target && e.target.closest ? e.target.closest("[data-week],[data-go]") : null;
-    if (!t) return;
-    if (t.hasAttribute("data-week")) S.day = null;
-    else if (t.getAttribute("data-go") === "weeks"){ S.week = null; S.day = null; }
-    else if (t.getAttribute("data-go") === "days") S.day = null;
-    try { save(); } catch (err) {}
-    setTimeout(function(){ window.renderWeeks(); window.renderTabs(); window.renderDay(); if (window.renderStats) window.renderStats(); }, 0);
-  }, true);
-  /* Opening the page starts at the weeks, every time. */
-  S.week = null; S.day = null;
-  try { save(); } catch (e) {}
-  window.renderWeeks(); window.renderTabs(); window.renderDay();
-  if (window.renderStats) window.renderStats();
-})();
-</script>
 </body>
 </html>
