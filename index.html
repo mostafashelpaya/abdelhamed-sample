@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#100e0b">
+<meta name="color-scheme" content="dark">
+<title>Abdelhamed's Program — Coach Mostafa Shelpaya</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#100e0b; --bg2:#14110d; --card:#16130f; --card2:#1c1813;
+  --line:rgba(226,192,138,.13); --line2:rgba(226,192,138,.24);
+  --tx:#f2ece1; --tx2:#c9bfb0; --tx3:#9d9080;
+  --ac:#c2a97f; --ac2:#b09363; --gold:#e7d3ae;
+  --rad:16px; --rad2:12px;
+  --sh:0 1px 0 rgba(255,255,255,.04) inset, 0 18px 40px -28px rgba(0,0,0,.9);
+}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1100px 520px at 50% -10%, rgba(194,169,127,.10), transparent 60%),
+    radial-gradient(700px 420px at 100% 0%, rgba(231,211,174,.05), transparent 55%),
+    var(--bg);
+  color:var(--tx);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans Arabic",sans-serif;
+  -webkit-font-smoothing:antialiased; line-height:1.5;
+  min-height:100vh;
+}
+.ar{display:block;direction:rtl;text-align:right;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:26px 18px 90px}
+a{color:inherit}
+
+/* ---------- header ---------- */
+.brand{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--tx3);font-weight:600}
+.brand .dot{color:var(--ac)}
+h1{font-size:clamp(25px,5vw,36px);line-height:1.14;margin:9px 0 0;letter-spacing:-.02em;font-weight:650}
+h1 .ar{font-size:clamp(15px,2.6vw,18px);color:var(--tx2);font-weight:500;margin-top:7px;letter-spacing:0}
+.sub{color:var(--tx2);font-size:13.5px;margin:10px 0 0}
+.sub .ar{color:var(--tx3);font-size:12.5px;margin-top:3px}
+
+.note{
+  margin:18px 0 22px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--rad2);
+  background:linear-gradient(180deg,rgba(194,169,127,.07),rgba(194,169,127,.02));
+  font-size:12.5px;color:var(--tx2)
+}
+.note b{color:var(--gold);font-weight:600}
+.note .ar{font-size:12px;color:var(--tx3);margin-top:4px}
+
+/* ---------- exercise card ---------- */
+.ex{
+  border:1px solid var(--line);border-radius:var(--rad);background:var(--card);
+  padding:16px 16px 18px;box-shadow:var(--sh)
+}
+.ex-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{
+  font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--tx3);
+  border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:rgba(255,255,255,.02)
+}
+.chip.on{color:var(--gold);border-color:var(--line2);background:rgba(194,169,127,.10)}
+.chip .ar{display:inline;direction:rtl;letter-spacing:0;text-transform:none;font-size:11px}
+
+/* the demo: bigger, but never the whole page */
+.ex-body{display:grid;grid-template-columns:1fr;gap:16px}
+.demo{
+  position:relative;margin:0 auto;width:100%;max-width:430px;border-radius:14px;overflow:hidden;
+  border:1px solid var(--line2);background:#000;line-height:0;box-shadow:0 20px 44px -30px rgba(0,0,0,.9)
+}
+.demo video{
+  display:block;width:100%;height:auto;aspect-ratio:16/9;
+  object-fit:cover;object-position:center
+}
+@media(min-width:760px){
+  .ex-body{grid-template-columns:1fr 430px;align-items:start;gap:22px}
+  .demo{max-width:430px;order:2}
+  .ex-main{order:1}
+}
+.demo .tag{
+  position:absolute;left:10px;bottom:10px;line-height:1.2;
+  font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#f4ead9;
+  background:rgba(12,10,8,.72);border:1px solid rgba(226,192,138,.28);
+  border-radius:999px;padding:5px 10px;backdrop-filter:blur(6px)
+}
+.demo .tag .ar{display:inline;direction:rtl;letter-spacing:0;text-transform:none;font-size:11px;color:#d8c8ac}
+.demo .pause{
+  position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;cursor:pointer
+}
+.demo .pause svg{opacity:0;transition:opacity .2s}
+.demo.paused .pause svg{opacity:1}
+.demo .pause:focus-visible{outline:2px solid var(--ac);outline-offset:-4px}
+
+.ex h2{font-size:20px;line-height:1.2;margin:0 0 3px;font-weight:600;letter-spacing:-.01em}
+.ex h2 .ar{font-size:13.5px;color:var(--tx3);font-weight:400;margin-top:4px}
+.target{font-size:12.5px;color:var(--ac);margin:0 0 2px;letter-spacing:.01em}
+.target .ar{font-size:12px;color:var(--tx3);margin-top:2px}
+
+.why{margin:14px 0 0;padding:12px 13px;border-left:2px solid var(--ac2);background:rgba(194,169,127,.055);border-radius:0 10px 10px 0}
+.why .k{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--tx3);font-weight:600}
+.why p{margin:6px 0 0;font-size:13px;color:var(--tx2)}
+.why p.ar{font-size:12.5px;color:var(--tx3);margin-top:5px;line-height:1.65}
+
+.cue{margin:14px 0 0;font-size:13px;color:var(--tx2)}
+.cue .k{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--tx3);font-weight:600;display:block;margin-bottom:5px}
+.cue .ar{font-size:12.5px;color:var(--tx3);margin-top:4px;line-height:1.65}
+.warn{margin:10px 0 0;font-size:12.5px;color:#d9b98d}
+.warn b{color:#e9c79a;font-weight:600;letter-spacing:.02em}
+.warn .ar{font-size:12px;color:#b79b78;margin-top:3px}
+
+/* ---------- sets ---------- */
+.sets{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.set{
+  display:grid;grid-template-columns:52px 1fr 58px 44px;gap:9px;align-items:center;
+  border:1px solid var(--line);border-radius:var(--rad2);background:var(--card2);padding:9px 10px
+}
+.set .n{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--tx3);font-weight:600}
+.set .n b{display:block;font-size:14px;color:var(--tx);letter-spacing:0;margin-top:1px}
+.set input{
+  width:100%;max-width:180px;justify-self:start;min-height:42px;background:#0d0b09;border:1px solid var(--line2);border-radius:9px;
+  color:var(--tx);text-align:center;font-size:15px;font-variant-numeric:tabular-nums;font-family:inherit
+}
+.set input::placeholder{color:#6d6459}
+.set .rp{font-size:11.5px;color:var(--tx3);text-align:center;letter-spacing:.02em}
+.set .ok{
+  width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:transparent;
+  color:var(--tx3);cursor:pointer;display:grid;place-items:center;transition:.18s
+}
+.set .ok svg{width:17px;height:17px}
+.set.on{border-color:rgba(194,169,127,.5);background:rgba(194,169,127,.08)}
+.set.on .ok{background:var(--ac);border-color:var(--ac);color:#14100b}
+.set.on .n b{color:var(--gold)}
+
+.hint{margin:12px 0 0;font-size:11.5px;color:#7d8a88;line-height:1.55}
+.hint .ar{font-size:11.5px;margin-top:2px}
+.after{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.vid{
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  border:1px solid var(--line2);border-radius:999px;padding:9px 14px;font-size:12.5px;color:var(--gold);
+  background:rgba(194,169,127,.07)
+}
+.vid .ar{display:inline;direction:rtl;font-size:11.5px;color:var(--tx3);margin-right:2px}
+.prog{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--tx3)}
+.prog b{color:var(--gold);font-weight:600}
+
+/* ---------- rest board (design C) ---------- */
+.rt{
+  position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:22px;
+  background:rgba(8,7,5,.93);backdrop-filter:blur(16px)
+}
+.rt[hidden]{display:none}
+.rt .in{width:100%;max-width:330px;text-align:center}
+.rt .lbl{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--ac)}
+.rt .digits{
+  font-size:76px;line-height:1;margin:18px 0 4px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+  font-weight:600;color:var(--gold)
+}
+.rt .dash{display:flex;gap:4px;justify-content:center;margin:20px 0 6px}
+.rt .dash i{width:6px;height:20px;border-radius:2px;background:rgba(226,192,138,.18);transition:background .3s}
+.rt .dash i.lit{background:var(--gold)}
+.rt .sub{font-size:12.5px;color:var(--tx3);margin:6px 0 24px}
+.rt .sub .ar{font-size:12px;margin-top:2px}
+.rt .btns{display:flex;gap:10px}
+.rt .btns button{
+  flex:1;min-height:50px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.04);
+  color:var(--tx2);font-size:13px;font-family:inherit;cursor:pointer;line-height:1.25
+}
+.rt .btns button.main{background:var(--gold);border-color:var(--gold);color:#14100b;font-weight:650}
+.rt .btns button .ar{font-size:11px;margin-top:2px;color:inherit;opacity:.8}
+
+footer{margin-top:26px;text-align:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6d6459}
+@media(max-width:520px){
+  .demo{max-width:100%}
+  .set{grid-template-columns:46px 1fr 52px 42px;gap:7px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand">Coach Mostafa Shelpaya <span class="dot">·</span> Sample</div>
+  <h1>Abdelhamed's Training Program
+    <span class="ar">برنامج عبد الحميد</span>
+  </h1>
+  <p class="sub">General fitness · 4 days a week · 12 weeks
+    <span class="ar">لياقة عامة · ٤ أيام في الأسبوع · ١٢ أسبوع</span>
+  </p>
+
+  <div class="note">
+    <b>Sample page.</b> One exercise only, exactly as it will look inside the program.
+    <span class="ar">صفحة عينة: تمرين واحد بس، بنفس الشكل اللي هيبقى عليه البرنامج.</span>
+  </div>
+
+  <section class="ex">
+    <div class="ex-top">
+      <span class="chip on">Upper A <span class="ar">علوي أ</span></span>
+      <span class="chip">4 sets × 8–10 <span class="ar">٤ سِتات × ٨–١٠</span></span>
+      <span class="chip">Rest 2:00 <span class="ar">راحة ٢:٠٠</span></span>
+    </div>
+
+    <div class="ex-body">
+      <figure class="demo" id="demo">
+        <video id="vid"
+          src="https://mostafashelpaya.github.io/coaching/clip-chest-press-machine.mp4"
+          poster="https://mostafashelpaya.github.io/coaching/clip-chest-press-machine.jpg"
+          autoplay muted loop playsinline preload="metadata"
+          aria-label="Chest press machine"></video>
+        <span class="tag">Form demo <span class="ar">شكل الحركة</span></span>
+        <button class="pause" id="pause" type="button" aria-label="Pause the demo">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="#f4ead9" style="margin:auto" aria-hidden="true">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </button>
+      </figure>
+
+      <div class="ex-main">
+        <h2>Chest Press Machine
+          <span class="ar">جهاز دفع الصدر</span>
+        </h2>
+        <p class="target">Chest · triceps · front delts
+          <span class="ar">الصدر · الترايسبس · الكتف الأمامي</span>
+        </p>
+
+        <div class="why">
+          <span class="k">Why it is here · ليه في البرنامج</span>
+          <p>The same push as the bench press, but the machine sets the path, so you can train close to failure without a spotter and load the chest hard every week.</p>
+          <p class="ar">نفس دفع البنش، بس الجهاز هو اللي بيحدد المسار، فتقدر تقرب من الفشل العضلي من غير مساعد وتحمّل الصدر شغل قوي كل أسبوع.</p>
+        </div>
+
+        <p class="cue">
+          <span class="k">How to do it · إزاي تعملها</span>
+          Set the seat so the handles sit at mid-chest. Push until the arms are almost straight, then take two seconds back until the chest stretches.
+          <span class="ar">اظبط الكرسي بحيث المقابض تبقى في مستوى نص الصدر. ادفع لحد ما الذراعين يقربوا من الفرد، وارجع في ثانيتين لحد ما تحس الصدر بيتمدد.</span>
+        </p>
+
+        <p class="warn"><b>Watch:</b> half reps at the top, and shoulders rolling forward.
+          <span class="ar">خد بالك: نُص عدّة في الآخر، والكتف بيتدحرج لقدام.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="sets" id="sets"></div>
+
+    <p class="hint">Mark a set when you finish it — the rest timer starts on its own.
+      <span class="ar">علّم على السِت لما تخلصه، والتايمر هيبدأ لوحده.</span>
+    </p>
+
+    <div class="after">
+      <a class="vid" href="https://www.youtube.com/results?search_query=chest+press+machine+proper+form" target="_blank" rel="noopener noreferrer">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        Watch this move <span class="ar">شوف الحركة</span>
+      </a>
+      <span class="prog">Sets done <b id="cnt">0/4</b> · سِتات خلصت</span>
+    </div>
+  </section>
+
+  <footer>Coach Mostafa Shelpaya</footer>
+</div>
+
+<div class="rt" id="rt" hidden>
+  <div class="in">
+    <div class="lbl">Rest · راحة</div>
+    <div class="digits" id="digits">2:00</div>
+    <div class="dash" id="dash"></div>
+    <div class="sub">Next set when this ends<span class="ar">السِت اللي بعده لما الوقت يخلص</span></div>
+    <div class="btns">
+      <button type="button" id="plus">+15s<span class="ar">+١٥ ثانية</span></button>
+      <button type="button" class="main" id="pz">Pause<span class="ar">إيقاف</span></button>
+      <button type="button" id="skip">Skip<span class="ar">تخطي</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "ms_abdelhamed_v1";
+  var SETS = 4, REST = 120, DASH = 24;
+
+  var S = {};
+  try { S = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { S = {}; }
+  S.w = S.w || {}; S.done = S.done || {};
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+
+  var setsEl = document.getElementById("sets");
+  var cntEl = document.getElementById("cnt");
+
+  function paintCount(){
+    var n = 0;
+    for (var i=0;i<SETS;i++) if (S.done["s"+i]) n++;
+    cntEl.textContent = n + "/" + SETS;
+  }
+
+  for (var i=0;i<SETS;i++){
+    (function(i){
+      var row = document.createElement("div");
+      row.className = "set" + (S.done["s"+i] ? " on" : "");
+      row.innerHTML =
+        '<span class="n">Set<b>' + (i+1) + '</b></span>' +
+        '<input inputmode="decimal" placeholder="kg" aria-label="Weight for set ' + (i+1) + '" value="' + (S.w["s"+i] || "") + '">' +
+        '<span class="rp">8–10 reps</span>' +
+        '<button class="ok" type="button" aria-label="Mark set ' + (i+1) + ' done" aria-pressed="' + (S.done["s"+i] ? "true":"false") + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>' +
+        '</button>';
+      var input = row.querySelector("input");
+      input.addEventListener("input", function(){
+        if (input.value === "") delete S.w["s"+i]; else S.w["s"+i] = input.value;
+        save();
+      });
+      row.querySelector(".ok").addEventListener("click", function(){
+        var on = !S.done["s"+i];
+        if (on) S.done["s"+i] = 1; else delete S.done["s"+i];
+        row.classList.toggle("on", on);
+        this.setAttribute("aria-pressed", on ? "true":"false");
+        save(); paintCount();
+        if (on) startRest();
+      });
+      setsEl.appendChild(row);
+    })(i);
+  }
+  paintCount();
+
+  /* ---------- demo play / pause ---------- */
+  var demo = document.getElementById("demo"), vid = document.getElementById("vid");
+  document.getElementById("pause").addEventListener("click", function(){
+    if (vid.paused) { vid.play(); demo.classList.remove("paused"); }
+    else { vid.pause(); demo.classList.add("paused"); }
+  });
+
+  /* ---------- rest board ---------- */
+  var rt = document.getElementById("rt"), digits = document.getElementById("digits");
+  var dash = document.getElementById("dash"), pz = document.getElementById("pz");
+  var end = 0, left = 0, paused = false, tick = null, total = REST;
+  for (var d=0; d<DASH; d++) dash.appendChild(document.createElement("i"));
+
+  function fmt(s){
+    s = Math.max(0, Math.ceil(s));
+    return Math.floor(s/60) + ":" + ("0" + (s%60)).slice(-2);
+  }
+  function paint(){
+    digits.textContent = fmt(left);
+    var lit = Math.ceil((left/total) * DASH);
+    for (var i=0;i<DASH;i++) dash.children[i].classList.toggle("lit", i < lit);
+  }
+  function stop(){ if (tick) clearInterval(tick); tick = null; }
+  function loop(){
+    stop();
+    tick = setInterval(function(){
+      if (paused) return;
+      left = (end - Date.now())/1000;
+      if (left <= 0){ left = 0; paint(); stop(); setTimeout(close, 700); return; }
+      paint();
+    }, 200);
+  }
+  function startRest(){
+    total = REST; left = REST; end = Date.now() + REST*1000; paused = false;
+    pz.innerHTML = 'Pause<span class="ar">إيقاف</span>';
+    rt.hidden = false; paint(); loop();
+  }
+  function close(){ stop(); rt.hidden = true; }
+  pz.addEventListener("click", function(){
+    if (paused){
+      end = Date.now() + left*1000; paused = false;
+      pz.innerHTML = 'Pause<span class="ar">إيقاف</span>';
+    } else {
+      left = (end - Date.now())/1000; paused = true;
+      pz.innerHTML = 'Resume<span class="ar">كمّل</span>';
+    }
+  });
+  document.getElementById("plus").addEventListener("click", function(){
+    total += 15;
+    if (paused) left += 15; else end += 15000;
+    paint();
+  });
+  document.getElementById("skip").addEventListener("click", close);
+})();
+</script>
+</body>
+</html>
